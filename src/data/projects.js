@@ -8,11 +8,14 @@
 
    To reorder the "next" chain, move the lines.
    To add a project, add a line with its address, title and logo.
+
+   Also used by the small project carousel on the homepage
+   (that's what `image` is for).
    ============================================================ */
 export const projectOrder = [
-  { href: '/portfolio/echoes-design', title: 'Echoes of Abandonment', logo: '/portfolio/echoes/echoes-logo.svg' },
-  { href: '/portfolio/irdeto',        title: 'Irdeto Visual Design',  logo: '/portfolio/irdeto/irdeto-logo.png' },
-  { href: '/portfolio/roots',         title: 'Roots Film Festival',   logo: '/portfolio/roots/roots-logo.png' },
-  { href: '/portfolio/craftiplays',   title: 'Lands of Magic',        logo: '/portfolio/craftiplays/craftiplays-logo.png' },
-  { href: '/portfolio/nl12-vr',       title: 'NL12 VR Production',    logo: '/portfolio/nl12/nl12-logo.jpg', logoCover: true },
+  { href: '/portfolio/echoes-design', image: '/portfolio/listing/echoes.jpg', title: 'Echoes of Abandonment', logo: '/portfolio/echoes/echoes-logo.svg' },
+  { href: '/portfolio/irdeto', image: '/portfolio/listing/irdeto.jpg',        title: 'Irdeto Visual Design',  logo: '/portfolio/irdeto/irdeto-logo.png' },
+  { href: '/portfolio/roots', image: '/portfolio/listing/roots.jpg',         title: 'Roots Film Festival',   logo: '/portfolio/roots/roots-logo.png' },
+  { href: '/portfolio/craftiplays', image: '/portfolio/listing/lands-of-magic.jpg',   title: 'Lands of Magic',        logo: '/portfolio/craftiplays/craftiplays-logo.png' },
+  { href: '/portfolio/nl12-vr', image: '/portfolio/listing/nl12.jpg',       title: 'NL12 VR Production',    logo: '/portfolio/nl12/nl12-logo.jpg', logoCover: true },
 ];

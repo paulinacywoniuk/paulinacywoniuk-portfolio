@@ -1,0 +1,221 @@
+---
+/* ============================================================
+   SelectedWork.astro — three featured projects as tilted cards
+   forming a gentle arch:   /  —  \
+
+   - Hover a card: it straightens and lifts, and the cursor
+     becomes an orange "Go to project" circle.
+   - Click a card: opens the project.
+   - Phones: the cards stack, with a smaller tilt.
+
+   WHICH projects: the `featured` list below (addresses from
+   src/data/projects.js). Titles and images come from there too.
+   ============================================================ */
+import { projectOrder } from '../data/projects.js';
+
+// KNOB: the three projects shown, left to right
+const featured = ['/portfolio/echoes-design', '/portfolio/irdeto', '/portfolio/roots'];
+
+const cards = featured
+  .map((href) => projectOrder.find((p) => p.href === href))
+  .filter(Boolean);
+---
+
+<div class="arch" data-arch>
+  <ul class="arch-cards">
+    {cards.map((project) => (
+      <li class="arch-item">
+        <a href={project.href} class="arch-card" data-arch-card>
+          <span class="arch-media">
+            <img src={project.image} alt="" class="arch-img" loading="lazy" />
+          </span>
+          <span class="arch-title">{project.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <!-- The "Go to project" cursor (decoration only) -->
+  <span class="arch-cursor" aria-hidden="true">Go to project</span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-arch]').forEach((arch) => {
+    const cursor = arch.querySelector<HTMLElement>('.arch-cursor')!;
+
+    // The cursor follows the mouse anywhere inside the section...
+    arch.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const box = arch.getBoundingClientRect();
+      cursor.style.setProperty('--x', `${e.clientX - box.left}px`);
+      cursor.style.setProperty('--y', `${e.clientY - box.top}px`);
+    });
+
+    // ...but only shows while the mouse is over a card
+    arch.querySelectorAll<HTMLElement>('[data-arch-card]').forEach((card) => {
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') arch.classList.add('is-over-card');
+      });
+      card.addEventListener('pointerleave', () => arch.classList.remove('is-over-card'));
+    });
+  });
+</script>
+
+<style>
+  .arch {
+    position: relative;
+  }
+
+  /* ---------- The row of three ---------- */
+  .arch-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3.5rem);        /* KNOB: space between cards */
+    padding-block: 2rem 1rem;               /* room for the tilted corners */
+  }
+
+  /* ---------- The arch: outer cards tilt outwards and sit lower ---------- */
+  .arch-item:nth-child(1) .arch-card {
+    --tilt: -4deg;                          /* KNOB: left card tilt */
+    --drop: 2.5rem;                         /* KNOB: how much lower the outer cards sit */
+  }
+
+  .arch-item:nth-child(2) .arch-card {
+    --tilt: 0deg;                           /* middle card: straight, highest */
+    --drop: 0rem;
+  }
+
+  .arch-item:nth-child(3) .arch-card {
+    --tilt: 4deg;                           /* KNOB: right card tilt */
+    --drop: 2.5rem;
+  }
+
+  /* ---------- One card ---------- */
+  .arch-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transform: translateY(var(--drop)) rotate(var(--tilt));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .arch-media {
+    display: block;
+    aspect-ratio: 3 / 4;                    /* KNOB: card shape (4 / 3 = landscape) */
+    border-radius: 28px;                    /* KNOB: roundness */
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(44, 44, 44, 0.14);
+  }
+
+  .arch-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .arch-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);  /* KNOB: title size */
+    line-height: 1.15;
+    padding-left: 0.5rem;
+  }
+
+  /* Hover / keyboard focus: the card straightens and lifts */
+  .arch-card:hover,
+  .arch-card:focus-visible {
+    transform: translateY(calc(var(--drop) - 0.75rem)) rotate(0deg);
+  }
+
+  .arch-card:hover .arch-img {
+    transform: scale(1.05);
+  }
+
+  .arch-card:hover .arch-title {
+    color: var(--color-link);
+  }
+
+  .arch-card:focus-visible {
+    outline: none;
+  }
+
+  .arch-card:focus-visible .arch-media {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 6px;
+  }
+
+  /* ---------- The "Go to project" cursor ---------- */
+  .arch-cursor {
+    display: none;
+  }
+
+  /* Only on devices with a real mouse */
+  @media (hover: hover) and (pointer: fine) {
+    .arch-card {
+      cursor: none;                         /* hide the normal pointer over the cards */
+    }
+
+    .arch-cursor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 7rem;                          /* KNOB: cursor size */
+      height: 7rem;
+      padding: 1rem;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: var(--color-orange);      /* KNOB: cursor color */
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.2;
+      pointer-events: none;                 /* never blocks the click */
+      z-index: 2;
+      opacity: 0;
+      transform: translate(var(--x, 0), var(--y, 0)) translate(-50%, -50%) scale(0.3);
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .is-over-card .arch-cursor {
+      opacity: 1;
+      transform: translate(var(--x, 0), var(--y, 0)) translate(-50%, -50%) scale(1);
+    }
+  }
+
+  /* ---------- Phones: stack the cards, smaller tilt ---------- */
+  @media (max-width: 760px) {
+    .arch-cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+      max-width: 26rem;
+      margin: 0 auto;
+    }
+
+    .arch-item:nth-child(1) .arch-card { --tilt: -2deg; --drop: 0rem; }
+    .arch-item:nth-child(3) .arch-card { --tilt: 2deg;  --drop: 0rem; }
+
+    .arch-media {
+      aspect-ratio: 4 / 3;                  /* wider cards on phones, so the page isn't endless */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-card,
+    .arch-img,
+    .arch-cursor {
+      transition: none;
+    }
+    .arch-card:hover .arch-img {
+      transform: none;
+    }
+  }
+</style>

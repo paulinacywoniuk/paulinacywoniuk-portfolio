@@ -99,7 +99,7 @@ const {
        KNOB: move, resize, recolor or add circles here. */
     background:
       radial-gradient(circle 9rem at 10% 35%, var(--project-accent) 99%, transparent 100%),
-      radial-gradient(circle 7rem at 86% 70%, var(--color-purple) 99%, transparent 100%),
+      radial-gradient(circle 7rem at 86% 70%, var(--color-blue) 99%, transparent 100%),
       radial-gradient(circle 3rem at 62% 12%, var(--project-accent) 99%, transparent 100%);
   }
 
@@ -109,11 +109,11 @@ const {
     background: rgba(255, 254, 247, 0.35);              /* KNOB: last number = how milky (0 to 1) */
     -webkit-backdrop-filter: blur(22px) saturate(1.3);  /* Safari needs this prefix */
     backdrop-filter: blur(22px) saturate(1.3);          /* KNOB: blur amount */
-    border-block: 2px solid rgba(128, 35, 146, 0.6);    /* KNOB: top + bottom edge, your purple at 60% */
+    border-block: 2px solid rgba(50, 80, 151, 0.45);    /* KNOB: top + bottom edge, blue at 45% */
       padding: clamp(3rem, 6vw, 4.5rem) var(--space-page);   /* KNOB: band height (was up to 7rem) */
   }
 
   .statement--glass .statement-text {
-    color: var(--color-purple);                         /* KNOB: text color on glass */
+    color: var(--color-subtitle);                       /* KNOB: text color on glass (blue) */
   }
 </style>

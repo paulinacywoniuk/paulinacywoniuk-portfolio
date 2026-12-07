@@ -31,7 +31,7 @@ const {
   title,
   summary,
   tags = [],
-  accent = 'var(--color-purple)',
+  accent = 'var(--color-accent)',     // pill outlines (orange)
   note,                     // optional hand-written note under the image
   reverse = false,
 } = Astro.props;
@@ -242,7 +242,7 @@ const {
 
   .row-tags li {
     padding: 0.35rem 0.9rem;
-    border: 1.5px solid var(--accent);
+   border: 1.5px solid var(--color-orange);   /* always orange, same for every project */
     border-radius: 999px;
     font-size: 0.95rem;
   }
@@ -251,7 +251,7 @@ const {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.1rem;
-    color: var(--color-purple);
+    color: var(--color-link);
   }
 
   .row:hover .row-cta {

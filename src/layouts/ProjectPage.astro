@@ -48,7 +48,7 @@ const {
   // --- Project accent: ONE brand color per project, used by the
   //     section blocks (text tiles, statement band). Match it to the
   //     project's card color on the portfolio page. ---
-  accent = 'var(--color-purple)',     // tile + band background
+  accent = 'var(--color-accent)',     // tile + band background (orange)
   accentText = 'var(--color-bg)',     // text on top of the accent
 } = Astro.props;
 ---
@@ -133,7 +133,7 @@ const {
   .lockup-title {
     font-size: clamp(2rem, 5vw, 3.5rem);  /* KNOB: title size */
     line-height: 1.1;
-    color: var(--color-text);
+    color: var(--color-title);
   }
 
   .lockup-subtitle {
@@ -173,7 +173,7 @@ const {
     justify-content: center;
     gap: clamp(1rem, 3vw, 2.5rem);       /* KNOB: space between pills */
     padding: clamp(0.75rem, 2vw, 1.1rem) clamp(1.5rem, 4vw, 2.5rem);
-    border: 1.5px solid var(--color-purple);
+    border: 1.5px solid var(--color-accent);
     border-radius: 999px;                /* full pill shape for the container */
     margin: 0 auto clamp(2.5rem, 6vw, 4rem);
     width: fit-content;

@@ -5,17 +5,33 @@
 
 /* Import fonts from Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Gowun+Dodum&family=Caveat:wght@600&display=swap');
-:root {  /* Colors */
-  --color-cyan: #f4b120;
-  --color-orange: #F39237;
-  --color-blue: #1789FC;
-  --color-lime: #59af47;
-  --color-purple: #802392;
+:root {
+  /* ============================================================
+     COLORS — the brand palette (5 colors)
+     ============================================================ */
+  --color-red: #820533;       /* Dark Amaranth */
+  --color-blue: #325097;      /* Dusk Blue */
+  --color-orange: #F39237;    /* Carrot Orange */
+  --color-bg: #FFFEF7;        /* Porcelain — page background */
+  --color-text: #2C2C2C;      /* Graphite — body text */
 
-  /* Neutrals */
-  --color-bg: #FFFEF7;        /* warm off-white background */
-  --color-text: #2a2a2a;       /* near-black, easier on the eyes */
-  --color-text-muted: #525150; /* secondary text */
+  /* Supporting shades */
+  --color-bg-alt: #FBF8F2;    /* second white, for alternating sections */
+  --color-text-muted: #55534F;/* captions, secondary text */
+
+  /* ROLES — what each color is FOR. Components use these names,
+     so changing a role here changes it across the whole site. */
+  --color-title: var(--color-red);       /* page titles, big headings */
+  --color-subtitle: var(--color-blue);   /* smaller headings */
+  --color-link: var(--color-blue);       /* links, buttons, CTAs */
+  --color-accent: var(--color-orange);   /* pills, outlines, decoration */
+
+  /* LEGACY names from the old 6-color palette. Pages that haven't
+     been restyled yet (Research, Contact) still use them, so they
+     point to the new colors. Remove once nothing uses them. */
+  --color-purple: var(--color-red);
+  --color-cyan: var(--color-orange);
+  --color-lime: var(--color-blue);
 
   /* Typography */
   /* Typography */
@@ -67,11 +83,21 @@ a {
 }
 
 a:hover {
-  color: var(--color-purple);
+  color: var(--color-red);
 }
 
 img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* Text for screen readers and search engines, hidden on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

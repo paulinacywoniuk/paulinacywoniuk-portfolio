@@ -217,13 +217,14 @@ const {
   }
 
   .small-credit {
+    /* (colors set below) */
     position: absolute;
     left: 0.75rem;
     bottom: 0.75rem;
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
     background: rgba(255, 254, 247, 0.9);   /* KNOB: label background */
-    color: var(--color-purple);
+    color: var(--color-link);
     font-size: 0.85rem;
     line-height: 1.2;
   }
@@ -268,6 +269,11 @@ const {
     margin: 0;
   }
 
+  /* Tile heading on glass: a smaller title, so blue */
+  .tile-wrap--glass .tile-heading {
+    color: var(--color-subtitle);
+  }
+
   .tile-text {
     font-size: 1rem;
     line-height: 1.5;
@@ -296,15 +302,15 @@ const {
        KNOB: move, resize or recolor the circles here. */
     background:
       radial-gradient(circle 4.5rem at calc(100% - 5rem) calc(100% - 4.5rem), var(--project-accent) 99%, transparent 100%),
-      radial-gradient(circle 2.5rem at calc(100% - 3rem) 2.5rem, var(--color-purple) 99%, transparent 100%);
+      radial-gradient(circle 2.5rem at calc(100% - 3rem) 2.5rem, var(--color-blue) 99%, transparent 100%);
   }
 
   .tile-wrap--glass .tile {
     background: rgba(255, 254, 247, 0.35);              /* KNOB: how milky (0 to 1) */
     -webkit-backdrop-filter: blur(18px) saturate(1.3);  /* Safari needs this prefix */
     backdrop-filter: blur(18px) saturate(1.3);          /* KNOB: blur amount */
-    border: 2px solid rgba(128, 35, 146, 0.6);          /* KNOB: outline = your purple at 60% */
-    color: var(--color-purple);                         /* KNOB: text color on glass */
+    border: 2px solid rgba(50, 80, 151, 0.45);          /* KNOB: outline = blue at 45% */
+    color: var(--color-text);                           /* KNOB: text color on glass */
   }
 
   .placeholder {
@@ -313,8 +319,8 @@ const {
     justify-content: center;
     padding: 1.5rem;
     box-sizing: border-box;
-    border: 2px dashed var(--color-purple);
-    color: var(--color-purple);
+    border: 2px dashed var(--color-accent);
+    color: var(--color-text-muted);
     text-align: center;
   }
 </style>

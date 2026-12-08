@@ -8,15 +8,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="lead">For collaborations, research conversations, or just to say hi.</p>
 
     <div class="contact-links">
-      <a href="mailto:your@email.com" class="contact-link">
+      <!-- "mailto:" opens the visitor's email app with your address filled in -->
+      <a href="mailto:paulinacywoniuk@gmail.com" class="contact-link">
         <span class="contact-label">Email</span>
-        <span class="contact-value">your@email.com</span>
+        <span class="contact-value">paulinacywoniuk@gmail.com</span>
       </a>
-      <a href="https://linkedin.com/in/your-handle" class="contact-link" target="_blank" rel="noopener">
+
+      <!-- target="_blank" opens LinkedIn in a new tab, so your site stays open -->
+      <a href="https://www.linkedin.com/in/paulina-cywoniuk-922389200" class="contact-link" target="_blank" rel="noopener">
         <span class="contact-label">LinkedIn</span>
-        <span class="contact-value">linkedin.com/in/your-handle →</span>
+        <span class="contact-value">linkedin.com/in/paulina-cywoniuk <span aria-hidden="true">→</span></span>
       </a>
-      <!-- Add more links as you give them to me -->
+      <!-- To add another link: copy one <a>…</a> block above and change href + texts -->
     </div>
   </section>
 </BaseLayout>
@@ -29,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   h1 {
     font-size: clamp(2.5rem, 6vw, 4rem);
-    color: var(--color-purple);
+    color: var(--color-title);              /* red */
     margin-bottom: 1rem;
   }
   .lead {
@@ -42,26 +45,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     flex-direction: column;
     gap: 1rem;
   }
+
+  /* One contact row: no fill, just a blue outline
+     (same soft blue as the glass tiles on the project pages). */
   .contact-link {
     display: flex;
+    flex-wrap: wrap;                         /* on phones the value drops under the label */
     justify-content: space-between;
     align-items: center;
+    gap: 0.25rem 1.5rem;
     padding: 1.25rem 1.5rem;
-    background-color: var(--color-cyan);
-    border-radius: 12px;
+    background: transparent;                 /* no fill: the page color shows through */
+    border: 2px solid rgba(50, 80, 151, 0.45);   /* KNOB: outline color (blue at 45%) */
+    border-radius: 16px;                     /* KNOB: corner roundness */
     text-decoration: none;
     color: var(--color-text);
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease;
   }
+  /* Hover: row slides right a little and the outline turns full blue */
   .contact-link:hover {
     transform: translateX(4px);
-    background-color: var(--color-lime);
+    border-color: var(--color-blue);
+    color: var(--color-text);
   }
   .contact-label {
-    font-weight: 500;
-    color: var(--color-purple);
+    font-weight: 600;
+    color: var(--color-subtitle);            /* blue */
   }
   .contact-value {
     color: var(--color-text);
+    overflow-wrap: anywhere;                 /* long text breaks instead of sticking out */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-link:hover { transform: none; }
   }
 </style>

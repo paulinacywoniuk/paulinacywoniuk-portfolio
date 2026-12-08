@@ -288,21 +288,24 @@ const {
     display: none;
   }
 
-  /* ---------- GLASS tile ----------
-     Same idea as the glass Statement: hard-edged circles behind
-     frosted glass. They peek out a little above and below the
-     tile, so those parts stay crisp while the rest goes soft. */
+    /* ---------- GLASS tile ----------
+     Same idea as the glass Statement: colored circles behind
+     frosted glass. The circle layer is exactly the size of the
+     tile, with the same rounded corners, so the circles only
+     show behind the glass and never stick out. */
   .tile-circles {
     position: absolute;
-    inset: -1rem 0 -2.5rem 0;            /* KNOB: how far circles may peek (top, right, bottom, left) */
+    inset: 2px;                          /* just inside the tile's 2px outline */
+    border-radius: 14px;                 /* the tile's corners: circles are cut off here */
 
-    /* "circle 4.5rem" = radius, "at X Y" = center, measured inside
-       this box. calc(100% - 4.5rem) = 4.5rem in from that edge.
-       Both sit on the RIGHT, away from the text on the left.
+    /* "circle 4rem" = radius, "at X Y" = center, measured inside
+       this box. calc(100% - 5rem) = 5rem in from that edge.
+       Both sit on the RIGHT, away from the text on the left, and
+       a little in from the edges, so the blur stays soft all round.
        KNOB: move, resize or recolor the circles here. */
     background:
-      radial-gradient(circle 4.5rem at calc(100% - 5rem) calc(100% - 4.5rem), var(--project-accent) 99%, transparent 100%),
-      radial-gradient(circle 2.5rem at calc(100% - 3rem) 2.5rem, var(--color-blue) 99%, transparent 100%);
+      radial-gradient(circle 4rem at calc(100% - 5rem) calc(100% - 4.75rem), var(--project-accent) 99%, transparent 100%),
+      radial-gradient(circle 2.25rem at calc(100% - 3rem) 3rem, var(--color-blue) 99%, transparent 100%);
   }
 
   .tile-wrap--glass .tile {

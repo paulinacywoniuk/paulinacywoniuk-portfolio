@@ -133,31 +133,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- DOWNLOADS -->
+  <!-- DOWNLOADS
+       The PDFs live in public/research/. To swap a file, drop the new
+       PDF in that folder with the SAME name and push — no code change.
+       target="_blank" opens the PDF in a new browser tab, where people
+       can read it or download it. -->
   <section class="research-section downloads">
-    <h2>Read the paper</h2>
-    <p>The thesis is available in multiple formats depending on how deep you want to go.</p>
-    <div class="downloads-grid">
-      <a href="/thesis/paulina-cywoniuk-thesis-draft.pdf" class="download-card download-card-primary" download>
-        <span class="download-format">Full thesis</span>
-        <span class="download-desc">Complete research with methodology, results, and discussion.</span>
-        <span class="download-status">Download PDF →</span>
-      </a>
-      <div class="download-card download-card-disabled">
-        <span class="download-format">1-pager summary</span>
-        <span class="download-desc">The TL;DR — for sharing.</span>
-        <span class="download-status">Coming soon</span>
-      </div>
-      <div class="download-card download-card-disabled">
-        <span class="download-format">Extended abstract</span>
-        <span class="download-desc">8 pages, for conference submission.</span>
-        <span class="download-status">Coming soon</span>
-      </div>
-    </div>
-   
-  </section>
+    <h2>Read the research</h2>
+    <p>Pick the depth you want: the poster for a quick look, the papers for everything.</p>
 
- 
+    <div class="downloads-grid">
+      <a href="/research/paulina-cywoniuk-research-poster.pdf" class="download-card" target="_blank" rel="noopener">
+        <span class="download-tag">Poster</span>
+        <span class="download-format">Research poster</span>
+        <span class="download-desc">The whole study on one page: question, method, findings.</span>
+        <span class="download-status">Open PDF <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a href="/research/paulina-cywoniuk-entertainment-computing.pdf" class="download-card" target="_blank" rel="noopener">
+        <span class="download-tag">Journal paper · under review</span>  <!-- KNOB: update when it's accepted -->
+        <span class="download-format">Entertainment Computing</span>
+        <span class="download-desc">The study as a journal article, submitted to <em>Entertainment Computing</em>.</span>
+        <span class="download-status">Open PDF <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a href="/research/paulina-cywoniuk-thesis.pdf" class="download-card" target="_blank" rel="noopener">
+        <span class="download-tag">Master's thesis</span>
+        <span class="download-format">Full thesis</span>
+        <span class="download-desc">Complete research with methodology, results and discussion.</span>
+        <span class="download-status">Open PDF <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
 
   <!-- BACK NAV -->
   <section class="research-section back-nav">
@@ -357,7 +364,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-bottom: 0;
   }
 
-  /* DOWNLOADS */
+  /* DOWNLOADS
+     Three outlined cards, same style as the Contact page rows. */
   .downloads-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -369,61 +377,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
-    background-color: var(--color-bg);
-    border: 1.5px solid var(--color-text);
-    border-radius: 12px;
+    background: transparent;
+    border: 2px solid rgba(50, 80, 151, 0.45);   /* KNOB: outline (blue at 45%) */
+    border-radius: 16px;
     text-decoration: none;
     color: var(--color-text);
-    transition: transform 0.15s ease, background-color 0.2s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease;
   }
 
+  /* Hover: card lifts and the outline turns full blue */
   .download-card:hover {
     transform: translateY(-4px);
-    background-color: var(--color-lime);
-  }
-
-  .download-card-primary {
-    background-color: var(--color-purple);
-    color: white;
-    border-color: var(--color-purple);
-  }
-
-  .download-card-primary:hover {
-    background-color: var(--color-blue);
     border-color: var(--color-blue);
-    color: white;
+    color: var(--color-text);
   }
 
-  .download-card-disabled {
-    cursor: default;
-    opacity: 0.6;
-  }
-
-  .download-card-disabled:hover {
-    transform: none;
-    background-color: var(--color-bg);
+  .download-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--color-subtitle);              /* blue */
+    margin-bottom: 0.5rem;
   }
 
   .download-format {
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 700;
+    color: var(--color-title);                 /* red */
     margin-bottom: 0.25rem;
   }
 
   .download-desc {
     font-size: 0.95rem;
     margin-bottom: 1rem;
-    opacity: 0.85;
+    color: var(--color-text-muted);
   }
 
   .download-status {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    opacity: 0.7;
-    margin-top: auto;
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--color-link);                  /* blue */
+    margin-top: auto;                          /* pushes it to the bottom, so all three line up */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .download-card:hover { transform: none; }
   }
 
   .download-note {

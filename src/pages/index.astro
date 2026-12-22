@@ -77,11 +77,17 @@ import SelectedWork from '../components/SelectedWork.astro';
     <div class="screen-inner">
       <div class="section-head">
         <h2 class="section-title">Selected work</h2>
-        <a href="/portfolio" class="section-link">See all projects →</a>
+       
       </div>
 
       <!-- Three featured projects: choose them in SelectedWork.astro -->
       <SelectedWork />
+            <!-- Button under the cards, to the full Portfolio page -->
+      <div class="work-more">
+        <a href="/portfolio" class="work-more-btn">
+          See all projects <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -160,12 +166,51 @@ import SelectedWork from '../components/SelectedWork.astro';
     margin-bottom: clamp(2rem, 5vw, 3rem);
   }
 
-  .section-link {
+
+      /* "See all projects" button under the three cards.
+     Same pill shape and colors as the main button in About me. */
+  .work-more {
+    display: flex;
+    justify-content: center;                 /* KNOB: center / flex-start (left) */
+    margin-top: clamp(3rem, 7vw, 5rem);      /* KNOB: space between cards and button */
+  }
+
+  .work-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 2.25rem;                 /* KNOB: button size */
+    border-radius: 999px;                    /* pill shape */
+    background-color: var(--color-red);
+    color: var(--color-bg);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--color-link);
+    font-size: 1.2rem;                       /* KNOB: text size */
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.2s ease;
   }
+
+  /* Hover: turns blue, lifts a little, the arrow slides right */
+  .work-more-btn:hover,
+  .work-more-btn:focus-visible {
+    background-color: var(--color-blue);
+    color: var(--color-bg);
+    transform: translateY(-2px);
+  }
+  .work-more-btn span {
+    transition: transform 0.2s ease;
+  }
+  .work-more-btn:hover span {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-more-btn,
+    .work-more-btn span { transition: none; }
+    .work-more-btn:hover,
+    .work-more-btn:hover span { transform: none; }
+  }
+  
 
   /* ============================================================
      1. WELCOME
